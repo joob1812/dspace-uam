@@ -1,0 +1,19 @@
+// Override or add CSS variables for your theme here
+
+:root {
+  //--ds-header-logo-height: 80px;
+  //--ds-header-logo-height-xs: 50px;
+  //--ds-header-icon-color: #{$link-color};
+  //--ds-header-icon-color-hover: #{darken($link-color, 15%)};
+}
+:root {
+  --ds-header-bg:                   #FFFFFF;
+  --ds-navbar-bg:                   #FFFFFF;
+  --ds-navbar-link-color:           #A0522D;
+  --ds-navbar-link-color-hover:     #00AEEF;
+  --ds-header-navbar-border-bottom-color: #00AEEF;
+  --ds-header-logo-height:          50px;
+  --ds-footer-bg:                   #A0522D;
+  --bs-link-color:                  #A0522D;
+  --bs-link-hover-color:            #00AEEF;
+}

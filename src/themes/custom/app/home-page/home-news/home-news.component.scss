@@ -1,0 +1,58 @@
+:host .uam-hero {
+  position: relative;
+  min-height: 400px;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  margin-bottom: 2rem;
+
+  .uam-hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(160,82,45,0.85) 0%, rgba(0,174,239,0.60) 100%);
+    display: flex;
+    align-items: center;
+    padding: 3rem 0;
+  }
+
+  .uam-hero-title {
+    color: white !important;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .uam-hero-subtitle {
+    color: rgba(255,255,255,0.90) !important;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .uam-hero-desc {
+    color: rgba(255,255,255,0.85) !important;
+    max-width: 650px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .uam-btn-primary {
+    background-color: white !important;
+    color: #A0522D !important;
+    font-weight: 600;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    text-decoration: none;
+    &:hover { background-color: #f0e6df !important; }
+  }
+
+  .uam-btn-outline {
+    background-color: transparent !important;
+    color: white !important;
+    border: 2px solid white !important;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    text-decoration: none;
+    &:hover { background-color: rgba(255,255,255,0.15) !important; }
+  }
+}

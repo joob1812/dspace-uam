@@ -1,0 +1,91 @@
+// Boutons fichier
+.uam-file-item {
+  padding: 0.5rem;
+  border-radius: 6px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.uam-preview-btn {
+  color: #A0522D;
+  border-color: #A0522D;
+  &:hover {
+    background-color: #A0522D;
+    color: white;
+  }
+}
+
+.uam-download-btn {
+  background-color: #A0522D;
+  border-color: #A0522D;
+  color: white;
+  &:hover {
+    background-color: #7a3e22;
+    border-color: #7a3e22;
+  }
+}
+
+// Overlay modal
+.uam-pdf-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Modal PDF
+.uam-pdf-modal {
+  width: 90vw;
+  height: 90vh;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+// Header modal
+.uam-pdf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  background: #A0522D;
+  color: white;
+  flex-shrink: 0;
+}
+
+.uam-pdf-modal-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.uam-pdf-modal-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  &:hover {
+    background: rgba(255,255,255,0.2);
+  }
+}
+
+// Corps modal
+.uam-pdf-modal-body {
+  flex: 1;
+  overflow: hidden;
+  iframe {
+    border: none;
+    display: block;
+  }
+}

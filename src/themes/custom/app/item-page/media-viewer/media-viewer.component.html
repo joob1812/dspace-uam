@@ -1,0 +1,38 @@
+<ng-container *ngVar="(mediaList$ | async) as mediaList">
+  <ng-container *ngVar="(captions$ | async) as captions">
+
+    <!-- Viewer PDF -->
+    <ng-container *ngIf="mediaList?.length > 0">
+      <ng-container *ngFor="let media of mediaList">
+        <ng-container *ngIf="media?.mimetype === 'application/pdf'">
+          <div class="pdf-preview-section mb-3">
+            <h5 class="pdf-preview-title">
+              <i class="fas fa-file-pdf text-danger me-2"></i>
+              Prévisualisation du document
+            </h5>
+            <ds-media-viewer-pdf
+              [pdfUrl]="media?._links?.content?.href">
+            </ds-media-viewer-pdf>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+
+    <!-- Viewer Images (natif DSpace) -->
+    <ds-media-viewer-image
+      *ngIf="mediaOptions?.image"
+      [images]="mediaList">
+    </ds-media-viewer-image>
+
+    <!-- Viewer Video (natif DSpace) -->
+    <ds-media-viewer-video
+      *ngIf="mediaOptions?.video"
+      [medias]="mediaList"
+      [captions]="captions">
+    </ds-media-viewer-video>
+
+    <!-- Loading -->
+    <ds-loading *ngIf="isLoading"></ds-loading>
+
+  </ng-container>
+</ng-container>

@@ -1,0 +1,116 @@
+<ng-container *ngVar="(bitstreams$ | async) as bitstreams">
+  <ds-metadata-field-wrapper *ngIf="bitstreams?.length > 0" [label]="label | translate">
+    <div class="file-section">
+
+      <div *ngFor="let file of bitstreams; let last=last;" class="uam-file-item mb-2">
+
+        <!-- Nom du fichier + taille -->
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <span class="file-info">
+            <i class="fas fa-file-pdf text-danger me-1" *ngIf="isPdf(file)"></i>
+            <i class="fas fa-file me-1" *ngIf="!isPdf(file)"></i>
+            <span *ngIf="primaryBitsreamId === file.id" class="badge badge-primary me-1">
+              {{ 'item.page.bitstreams.primary' | translate }}
+            </span>
+            <strong>{{ dsoNameService.getName(file) }}</strong>
+            <span class="text-muted ms-1">({{ file?.sizeBytes | dsFileSize }})</span>
+          </span>
+
+          <!-- Bouton Prévisualiser (PDF uniquement) -->
+          <button
+            *ngIf="isPdf(file)"
+            class="btn btn-sm btn-outline-primary uam-preview-btn"
+            (click)="openPreview(file)"
+            title="Prévisualiser le document">
+            <i class="fas fa-eye me-1"></i>
+            Prévisualiser
+          </button>
+
+          <!-- Bouton Télécharger -->
+          <ds-file-download-link [bitstream]="file" [item]="item">
+            <span class="btn btn-sm btn-primary uam-download-btn">
+              <i class="fas fa-download me-1"></i>
+              Télécharger
+            </span>
+          </ds-file-download-link>
+        </div>
+
+        <hr *ngIf="!last" class="my-2"/>
+      </div>
+
+      <ds-loading *ngIf="isLoading" message="{{'loading.default' | translate}}" [showMessage]="false"></ds-loading>
+
+      <div *ngIf="!isLastPage" class="mt-1">
+        <button class="btn btn-outline-secondary btn-sm" (click)="getNextPage()">
+          {{ 'item.page.bitstreams.view-more' | translate }}
+        </button>
+      </div>
+      <div *ngIf="isLastPage && currentPage !== 1" class="mt-1">
+        <button class="btn btn-outline-secondary btn-sm"
+                (click)="currentPage = undefined; getNextPage();">
+          {{ 'item.page.bitstreams.collapse' | translate }}
+        </button>
+      </div>
+    </div>
+  </ds-metadata-field-wrapper>
+</ng-container>
+
+<!-- ==================== MODAL PRÉVISUALISATION PDF ==================== -->
+<div class="uam-pdf-modal-overlay" *ngIf="previewOpen" (click)="closePreview()">
+  <div class="uam-pdf-modal" (click)="$event.stopPropagation()">
+
+    <!-- Header modal -->
+    <div class="uam-pdf-modal-header">
+      <span class="uam-pdf-modal-title">
+        <i class="fas fa-file-pdf me-2"></i>
+        {{ previewFileName }}
+      </span>
+      <div class="d-flex gap-2 align-items-center">
+        <!-- Bouton ouvrir dans nouvel onglet -->
+        <a [href]="previewRawUrl"
+           target="_blank"
+           class="btn btn-sm btn-light"
+           title="Ouvrir dans un nouvel onglet">
+          <i class="fas fa-external-link-alt me-1"></i>
+          Ouvrir
+        </a>
+        <button class="uam-pdf-modal-close" (click)="closePreview()" title="Fermer">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Corps modal -->
+    <div class="uam-pdf-modal-body">
+
+      <!-- Tentative 1 : Google Docs Viewer (fonctionne partout) -->
+      <iframe
+        *ngIf="useGoogleViewer"
+        [src]="googleViewerUrl"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        title="Prévisualisation PDF">
+      </iframe>
+
+      <!-- Tentative 2 : iframe direct (fonctionne sur mobile) -->
+      <iframe
+        *ngIf="!useGoogleViewer"
+        [src]="previewUrl"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        title="Prévisualisation PDF">
+      </iframe>
+
+      <!-- Toggle entre les deux modes -->
+      <div class="uam-viewer-toggle">
+        <button class="btn btn-sm btn-outline-light" (click)="toggleViewer()">
+          <i class="fas fa-sync me-1"></i>
+          {{ useGoogleViewer ? 'Mode direct' : 'Mode Google Viewer' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
