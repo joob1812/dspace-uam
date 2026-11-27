@@ -3268,7 +3268,7 @@
   "home.title": "Accueil",
 
   // "home.top-level-communities.head": "Communities in DSpace",
-  "home.top-level-communities.head": "Communautés dans le depot",
+  "home.top-level-communities.head": "Communautés du dépôt",
 
   // "home.top-level-communities.help": "Select a community to browse its collections.",
   "home.top-level-communities.help": "Sélectionner une communauté pour parcourir les collections sous-jacentes.",
@@ -6520,10 +6520,10 @@
   "repository.image.logo": "Logo du dépôt",
 
   // "repository.title": "DSpace Repository",
-  "repository.title": "Dépôt Institutionnel UAM",
+  "repository.title": "LEER UAM",
 
   // "repository.title.prefix": "DSpace Repository :: ",
-  "repository.title.prefix": "Dépôt Institutionnel UAM :: ",
+  "repository.title.prefix": "LEER UAM :: ",
 
   // "resource-policies.add.button": "Add",
   "resource-policies.add.button": "Ajouter",
