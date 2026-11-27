@@ -65,6 +65,8 @@ export class FileSectionComponent extends BaseComponent {
     this.googleViewerUrl = this.sanitizer.bypassSecurityTrustResourceUrl(googleUrl);
     // PDF : lecteur du navigateur (plus de bouton Google) ; autres formats : Google Viewer partout
     if (this.isPdf(file)) {
+      const pdfjs = `/assets/pdfjs/web/viewer.html?file=${encodeURIComponent(rawUrl)}`;
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(pdfjs);
       this.googleViewerUrl = this.previewUrl;
     } else {
       this.previewUrl = this.googleViewerUrl;

@@ -40,7 +40,6 @@ ssr:
     - pattern: "^/statistics/?"
     - pattern: "^/access-control/"
     - pattern: "^/health$"
-    - pattern: ".*"
 
   # Whether to enable rendering of Search component on SSR.
   # If set to true the component will be included in the HTML returned from the server side rendering.
@@ -55,7 +54,7 @@ ssr:
   # Note: When using an external application cache layer, it's recommended not to transfer the state to avoid caching it.
   # Disabling it ensures that dynamic state information is not inadvertently cached, which can improve security and
   # ensure that users always use the most up-to-date state.
-  transferState: false
+  transferState: true
   # When a different REST base URL is used for the server-side application, the generated state contains references to
   # REST resources with the internal URL configured. By default, these internal URLs are replaced with public URLs.
   # Disable this setting to avoid URL replacement during SSR. In this the state is not transferred to avoid security issues.
@@ -75,7 +74,7 @@ rest:
   nameSpace: /server
   # Provide a different REST url to be used during SSR execution. It must contain the whole url including protocol, server port and
   # server namespace (uncomment to use it).
-  #ssrBaseUrl: http://localhost:8080/server
+  ssrBaseUrl: http://localhost:8080/server
 
 # Caching settings
 cache:
