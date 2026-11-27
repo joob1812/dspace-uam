@@ -13,6 +13,8 @@ import {
   TransferState,
 } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
+import { provideServiceWorker } from '@angular/service-worker';
+import { isDevMode } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { EffectsModule } from '@ngrx/effects';
 import {
@@ -77,6 +79,10 @@ export const browserAppConfig: ApplicationConfig = mergeApplicationConfig({
     provideHttpClient(withInterceptorsFromDi()),
     provideAnimations(),
     provideClientHydration(),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
     importProvidersFrom(
       // forRoot ensures the providers are only created once
       Angulartics2RouterlessModule.forRoot(),

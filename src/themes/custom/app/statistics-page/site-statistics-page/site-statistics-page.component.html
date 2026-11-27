@@ -1,0 +1,116 @@
+<div class="uam-stats-page">
+
+  <ng-container *ngVar="(scope$ | async) as scope">
+    <div class="uam-stats-hero" *ngIf="scope">
+      <div class="container">
+        <h1 class="uam-stats-title">
+          <i class="fas fa-chart-line me-2"></i>
+          {{ 'statistics.header' | translate: { scope: getName(scope) } }}
+        </h1>
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="container uam-stats-content">
+
+    <ng-container *ngVar="(reports$ | async) as reports">
+
+      <div class="uam-stats-loading" *ngIf="!reports">
+        <ds-loading></ds-loading>
+      </div>
+
+      <ng-container *ngIf="reports">
+
+        <div *ngIf="(hasData$ | async) !== true" class="uam-no-data">
+          {{ 'statistics.page.no-data' | translate }}
+        </div>
+
+        <ng-container *ngIf="(hasData$ | async) === true">
+
+          <div class="uam-kpi-grid">
+            <div class="uam-kpi-card uam-kpi-blue">
+              <div class="uam-kpi-icon"><i class="fas fa-eye"></i></div>
+              <div class="uam-kpi-value">{{ totalVisits | number:'1.0-0' }}</div>
+              <div class="uam-kpi-label">{{ 'statistics.table.title.TotalVisits' | translate }}</div>
+            </div>
+          </div>
+
+          <div class="uam-card" *ngIf="monthlyReport?.points?.length">
+            <div class="uam-card-header">
+              <i class="fas fa-chart-line me-2"></i>
+              {{ 'statistics.table.title.TotalVisitsPerMonth' | translate }}
+            </div>
+            <div class="uam-card-body">
+              <div class="uam-chart-container">
+                <canvas #monthlyChart></canvas>
+              </div>
+            </div>
+          </div>
+
+            <div class="uam-card" *ngIf="topDocuments?.length">
+              <div class="uam-card-header">
+                <i class="fas fa-star me-2"></i>
+                Documents les plus consultes
+              </div>
+              <div class="uam-card-body">
+                <div class="uam-doc-row" *ngFor="let doc of topDocuments; let i = index">
+                  <div class="uam-doc-rank" [class.gold]="i===0" [class.silver]="i===1" [class.bronze]="i===2">
+                    {{ i + 1 }}
+                  </div>
+                  <div class="uam-doc-info">
+                    <div class="uam-doc-title">{{ doc.label }}</div>
+                    <div class="uam-bar-track">
+                      <div class="uam-bar-fill" [style.width]="getBarWidth(doc.values.views, getMaxDoc())"></div>
+                    </div>
+                  </div>
+                  <div class="uam-doc-count">
+                    <i class="fas fa-eye me-1"></i>{{ doc.values.views }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          <div class="uam-two-col">
+
+            <div class="uam-card" *ngIf="countriesReport?.points?.length">
+              <div class="uam-card-header">
+                <i class="fas fa-globe-africa me-2"></i>
+                {{ 'statistics.table.title.TopCountries' | translate }}
+              </div>
+              <div class="uam-card-body">
+                <div class="uam-bar-row" *ngFor="let point of countriesReport.points">
+                  <div class="uam-bar-label">{{ point.label }}</div>
+                  <div class="uam-bar-track">
+                    <div class="uam-bar-fill" [style.width]="getBarWidth(point.values.views, getMaxCountry())"></div>
+                  </div>
+                  <div class="uam-bar-value">{{ point.values.views }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="uam-card" *ngIf="citiesReport?.points?.length">
+              <div class="uam-card-header">
+                <i class="fas fa-city me-2"></i>
+                {{ 'statistics.table.title.TopCities' | translate }}
+              </div>
+              <div class="uam-card-body">
+                <div class="uam-bar-row" *ngFor="let point of citiesReport.points">
+                  <div class="uam-bar-label">{{ point.label }}</div>
+                  <div class="uam-bar-track">
+                    <div class="uam-bar-fill uam-bar-fill-alt" [style.width]="getBarWidth(point.values.views, getMaxCity())"></div>
+                  </div>
+                  <div class="uam-bar-value">{{ point.values.views }}</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </ng-container>
+
+      </ng-container>
+
+    </ng-container>
+
+  </div>
+</div>

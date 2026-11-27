@@ -13,6 +13,7 @@ import {
 } from './admin-routing-paths';
 import { ThemedAdminSearchPageComponent } from './admin-search-page/themed-admin-search-page.component';
 import { ThemedAdminWorkflowPageComponent } from './admin-workflow-page/themed-admin-workflow-page.component';
+import { AnalyticsDashboardComponent } from './analytics-dashboard/analytics-dashboard.component';
 
 export const ROUTES: Route[] = [
   {
@@ -76,6 +77,12 @@ export const ROUTES: Route[] = [
     path: REPORTS_MODULE_PATH,
     loadChildren: () => import('./admin-reports/admin-reports-routes')
       .then((m) => m.ROUTES),
+  },
+  {
+    path: 'analytics-dashboard',
+    resolve: { breadcrumb: i18nBreadcrumbResolver },
+    component: AnalyticsDashboardComponent,
+    data: { title: 'admin.analytics-dashboard.title', breadcrumbKey: 'admin.analytics-dashboard' },
   },
   {
     path: NOTIFY_DASHBOARD_MODULE_PATH,

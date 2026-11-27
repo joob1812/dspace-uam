@@ -1,0 +1,21 @@
+<div class="uam-related-documents">
+  <div *ngIf="loading$ | async" class="text-center py-3">
+    <ds-loading></ds-loading>
+  </div>
+
+  <ng-container *ngIf="(loading$ | async) === false">
+    <div *ngIf="(results$ | async)?.length > 0">
+      <h2 class="uam-related-title">
+        <i class="fas fa-lightbulb me-2"></i>
+        Documents similaires
+      </h2>
+      <div class="uam-related-list">
+        <ds-listable-object-component-loader
+          *ngFor="let related of (results$ | async)"
+          [object]="related"
+          [viewMode]="viewMode">
+        </ds-listable-object-component-loader>
+      </div>
+    </div>
+  </ng-container>
+</div>

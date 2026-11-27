@@ -1,0 +1,63 @@
+<div class="uam-dashboard">
+  <h2>Tableau de bord — Statistiques UAM</h2>
+
+  <div class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi-card" *ngIf="!loadingOverview; else kpiSkeleton">
+      <span class="kpi-value">{{ overview?.total_views | number }}</span>
+      <span class="kpi-label">Vues totales</span>
+    </div>
+    <div class="kpi-card" *ngIf="!loadingOverview">
+      <span class="kpi-value">{{ overview?.total_downloads | number }}</span>
+      <span class="kpi-label">Téléchargements</span>
+    </div>
+    <ng-template #kpiSkeleton>
+      <div class="kpi-card skeleton"></div>
+      <div class="kpi-card skeleton"></div>
+    </ng-template>
+  </div>
+
+  <!-- Carte mondiale -->
+  <section class="dashboard-section">
+    <h3>Répartition géographique</h3>
+    <div #worldMap class="world-map"></div>
+  </section>
+
+  <!-- Graphique évolution mensuelle -->
+  <section class="dashboard-section">
+    <h3>Évolution mensuelle</h3>
+    <div class="chart-wrapper">
+      <canvas #monthlyChart></canvas>
+    </div>
+  </section>
+
+  <!-- Top documents -->
+  <section class="dashboard-section">
+    <h3>Documents les plus consultés</h3>
+    <table class="top-docs-table" *ngIf="!loadingTopDocs; else tableSkeleton">
+      <thead>
+        <tr><th>Document</th><th>Vues</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of topDocuments">
+          <td>{{ doc.title }}</td>
+          <td>{{ doc.views | number }}</td>
+        </tr>
+        <tr *ngIf="topDocuments.length === 0">
+          <td colspan="2">Aucune donnée disponible.</td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #tableSkeleton>
+      <div class="skeleton table-skeleton"></div>
+    </ng-template>
+  </section>
+
+  <!-- Export -->
+  <div class="export-row">
+    <button class="btn-export" (click)="exportPDF()">Exporter PDF</button>
+    <button class="btn-export" (click)="exportExcel()">Exporter Excel</button>
+  </div>
+</div>

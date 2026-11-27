@@ -19,18 +19,16 @@ import { ErrorComponent } from '../../../../../app/shared/error/error.component'
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
 import { ListableObjectComponentLoaderComponent } from '../../../../../app/shared/object-collection/shared/listable-object/listable-object-component-loader.component';
 import { VarDirective } from '../../../../../app/shared/utils/var.directive';
+import { RelatedDocumentsComponent } from './related-documents/related-documents.component';
 
 /**
  * This component renders a simple item page.
- * The route parameter 'id' is used to request the item it represents.
- * All fields of the item that should be displayed, are defined in its template.
+ * UAM: ajoute le bloc "Documents similaires" apres le contenu standard.
  */
 @Component({
   selector: 'ds-themed-item-page',
-  // styleUrls: ['./item-page.component.scss'],
   styleUrls: ['../../../../../app/item-page/simple/item-page.component.scss'],
-  // templateUrl: './item-page.component.html',
-  templateUrl: '../../../../../app/item-page/simple/item-page.component.html',
+  templateUrl: './item-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [fadeInOut],
   standalone: true,
@@ -47,6 +45,7 @@ import { VarDirective } from '../../../../../app/shared/utils/var.directive';
     NgIf,
     NotifyRequestsStatusComponent,
     QaEventNotificationComponent,
+    RelatedDocumentsComponent,
   ],
 })
 export class ItemPageComponent extends BaseComponent {

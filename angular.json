@@ -43,6 +43,7 @@
               "src/robots.txt"
             ],
             "styles": [
+              "node_modules/leaflet/dist/leaflet.css",
               "src/styles/startup.scss",
               {
                 "input": "src/styles/base-theme.scss",
@@ -101,7 +102,9 @@
                   "maximumWarning": "200kb",
                   "maximumError": "300kb"
                 }
-              ]
+              ],
+              "serviceWorker": true,
+              "ngswConfigPath": "ngsw-config.json"
             }
           }
         },
