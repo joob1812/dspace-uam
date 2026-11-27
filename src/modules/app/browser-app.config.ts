@@ -80,7 +80,7 @@ export const browserAppConfig: ApplicationConfig = mergeApplicationConfig({
     provideAnimations(),
     provideClientHydration(),
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
+      enabled: false,
       registrationStrategy: 'registerWhenStable:30000',
     }),
     importProvidersFrom(

@@ -1,0 +1,37 @@
+<footer class="uam-ft">
+  <div class="uam-ft-top">
+    <div>
+      <div class="uam-ft-brand">LEER <span>UAM</span></div>
+      <p>Dépôt institutionnel de l'Université Amadou Mahtar Mbow. Accès libre aux thèses, mémoires et publications scientifiques de l'UAM.</p>
+    </div>
+    <div>
+      <h2>Explorer</h2>
+      <ul>
+        <li><a routerLink="/community-list">Communautés et collections</a></li>
+        <li><a routerLink="/search">Recherche avancée</a></li>
+        <li><a routerLink="/browse/dateissued">Parcourir par date</a></li>
+        <li><a routerLink="/browse/author">Parcourir par auteur</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li>Bibliothèque universitaire</li>
+        <li>Université Amadou Mahtar Mbow, Diamniadio</li>
+        <li><a routerLink="/info/feedback">Nous écrire</a></li>
+        <li><a href="https://www.uam.sn" target="_blank" rel="noopener">uam.sn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="uam-ft-bottom">
+    <div class="uam-ft-bottom-in">
+      <div>© {{ dateObj | date:'y' }} Université Amadou Mahtar Mbow · Propulsé par <a href="https://dspace.org" target="_blank" rel="noopener">DSpace</a></div>
+      <nav class="uam-ft-legal" aria-label="Liens légaux">
+        <button *ngIf="showCookieSettings" type="button" (click)="openCookieSettings()">Cookies</button>
+        <a routerLink="/info/accessibility">Accessibilité</a>
+        <a *ngIf="showPrivacyPolicy" routerLink="/info/privacy">Confidentialité</a>
+        <a *ngIf="showEndUserAgreement" routerLink="/info/end-user-agreement">Conditions d'utilisation</a>
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -103,7 +103,6 @@
                   "maximumError": "300kb"
                 }
               ],
-              "serviceWorker": true,
               "ngswConfigPath": "ngsw-config.json"
             }
           }
