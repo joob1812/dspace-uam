@@ -18,7 +18,7 @@
 
           <!-- Bouton Prévisualiser (PDF uniquement) -->
           <button
-            *ngIf="isPdf(file)"
+            *ngIf="canPreview(file)"
             class="btn btn-sm btn-outline-primary uam-preview-btn"
             (click)="openPreview(file)"
             title="Prévisualiser le document">
@@ -67,12 +67,9 @@
       </span>
       <div class="d-flex gap-2 align-items-center">
         <!-- Bouton ouvrir dans nouvel onglet -->
-        <a [href]="previewRawUrl"
-           target="_blank"
-           class="btn btn-sm btn-light"
-           title="Ouvrir dans un nouvel onglet">
-          <i class="fas fa-external-link-alt me-1"></i>
-          Ouvrir
+        <a [href]="previewDownloadUrl" class="btn btn-sm btn-light" title="Télécharger le fichier">
+          <i class="fas fa-download me-1"></i>
+          Télécharger
         </a>
         <button class="uam-pdf-modal-close" (click)="closePreview()" title="Fermer">
           <i class="fas fa-times"></i>

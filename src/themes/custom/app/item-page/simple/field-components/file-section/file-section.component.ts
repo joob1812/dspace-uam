@@ -35,6 +35,7 @@ export class FileSectionComponent extends BaseComponent {
   previewUrl: SafeResourceUrl | null = null;
   googleViewerUrl: SafeResourceUrl | null = null;
   previewRawUrl: string = '';
+  previewDownloadUrl: string = '';
   previewFileName: string = '';
   previewOpen = false;
   useGoogleViewer = false;
@@ -62,6 +63,13 @@ export class FileSectionComponent extends BaseComponent {
     // URL Google Docs Viewer
     const googleUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(rawUrl)}&embedded=true`;
     this.googleViewerUrl = this.sanitizer.bypassSecurityTrustResourceUrl(googleUrl);
+    // PDF : lecteur du navigateur (plus de bouton Google) ; autres formats : Google Viewer partout
+    if (this.isPdf(file)) {
+      this.googleViewerUrl = this.previewUrl;
+    } else {
+      this.previewUrl = this.googleViewerUrl;
+    }
+    this.previewDownloadUrl = file?.id ? `/bitstreams/${file.id}/download` : rawUrl;
 
     // Détecter mobile ou desktop
     this.useGoogleViewer = !this.isMobile();
@@ -82,6 +90,14 @@ export class FileSectionComponent extends BaseComponent {
 
   toggleViewer() {
     this.useGoogleViewer = !this.useGoogleViewer;
+  }
+
+  canPreview(file: any): boolean {
+    if (this.isPdf(file)) { return true; }
+    const mime = (file?.format?.mimetype || file?.mimetype || '').toLowerCase();
+    const name = (file?.name || '').toLowerCase();
+    return /msword|wordprocessingml|ms-powerpoint|presentationml|ms-excel|spreadsheetml|opendocument|rtf/.test(mime)
+      || /\.(docx?|pptx?|xlsx?|odt|odp|ods|rtf)$/.test(name);
   }
 
   isPdf(file: any): boolean {
